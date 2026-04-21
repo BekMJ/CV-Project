@@ -1,0 +1,378 @@
+{
+  "sequences": [
+    "synthetic_exposure"
+  ],
+  "experiments": [
+    "sift-ransac-no-expcomp-average",
+    "sift-ransac-no-expcomp-feather",
+    "sift-ransac-expcomp-average",
+    "sift-ransac-expcomp-feather"
+  ],
+  "run_count": 4,
+  "runs": [
+    {
+      "sequence": "synthetic_exposure",
+      "input_dir": "data/synthetic_exposure",
+      "experiment": "sift-ransac-no-expcomp-average",
+      "config": {
+        "detector_name": "sift",
+        "use_ransac": true,
+        "ratio_test": 0.75,
+        "max_features": 4000,
+        "projection": "planar",
+        "cylindrical_focal_length": null,
+        "exposure_compensation": false,
+        "blend_mode": "average"
+      },
+      "aggregate_metrics": {
+        "pair_count": 2,
+        "total_matches": 98,
+        "total_inliers": 69,
+        "mean_inlier_ratio": 0.6219512195121951,
+        "mean_reprojection_error": 0.05002595926634967
+      },
+      "duration_seconds": 0.02291366597637534,
+      "alignment": {
+        "reference_frame_index": 1,
+        "reference_image": "frame_02.png",
+        "global_transforms": [
+          [
+            [
+              1.0003222294268121,
+              0.00043513222502291753,
+              -90.04908859071186
+            ],
+            [
+              0.00018644015564931251,
+              1.0001015491036895,
+              -0.019537244312733484
+            ],
+            [
+              3.825476600042486e-06,
+              7.207739580129263e-08,
+              0.9996556300909064
+            ]
+          ],
+          [
+            [
+              1.0000000000000002,
+              -5.477425688141125e-20,
+              0.0
+            ],
+            [
+              -1.3928136024260862e-20,
+              1.0,
+              0.0
+            ],
+            [
+              -1.5859411099857024e-22,
+              0.0,
+              1.0
+            ]
+          ],
+          [
+            [
+              1.0022163769555728,
+              -0.027406196911898703,
+              90.52405708362836
+            ],
+            [
+              0.004258939253906796,
+              0.9800017376191729,
+              0.5024075964068389
+            ],
+            [
+              6.89215000383676e-05,
+              -0.00018176190419882306,
+              1.0
+            ]
+          ]
+        ]
+      },
+      "photometric": {
+        "exposure_gains": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "artifacts": {
+        "panorama": "results/phase4-composition/runs/synthetic_exposure/sift-ransac-no-expcomp-average/panorama.jpg",
+        "run": "results/phase4-composition/runs/synthetic_exposure/sift-ransac-no-expcomp-average/run.json"
+      }
+    },
+    {
+      "sequence": "synthetic_exposure",
+      "input_dir": "data/synthetic_exposure",
+      "experiment": "sift-ransac-no-expcomp-feather",
+      "config": {
+        "detector_name": "sift",
+        "use_ransac": true,
+        "ratio_test": 0.75,
+        "max_features": 4000,
+        "projection": "planar",
+        "cylindrical_focal_length": null,
+        "exposure_compensation": false,
+        "blend_mode": "feather"
+      },
+      "aggregate_metrics": {
+        "pair_count": 2,
+        "total_matches": 98,
+        "total_inliers": 69,
+        "mean_inlier_ratio": 0.6219512195121951,
+        "mean_reprojection_error": 0.05002595926634967
+      },
+      "duration_seconds": 0.021735874994192272,
+      "alignment": {
+        "reference_frame_index": 1,
+        "reference_image": "frame_02.png",
+        "global_transforms": [
+          [
+            [
+              1.0003222294268121,
+              0.00043513222502291753,
+              -90.04908859071186
+            ],
+            [
+              0.00018644015564931251,
+              1.0001015491036895,
+              -0.019537244312733484
+            ],
+            [
+              3.825476600042486e-06,
+              7.207739580129263e-08,
+              0.9996556300909064
+            ]
+          ],
+          [
+            [
+              1.0000000000000002,
+              -5.477425688141125e-20,
+              0.0
+            ],
+            [
+              -1.3928136024260862e-20,
+              1.0,
+              0.0
+            ],
+            [
+              -1.5859411099857024e-22,
+              0.0,
+              1.0
+            ]
+          ],
+          [
+            [
+              1.0022163769555728,
+              -0.027406196911898703,
+              90.52405708362836
+            ],
+            [
+              0.004258939253906796,
+              0.9800017376191729,
+              0.5024075964068389
+            ],
+            [
+              6.89215000383676e-05,
+              -0.00018176190419882306,
+              1.0
+            ]
+          ]
+        ]
+      },
+      "photometric": {
+        "exposure_gains": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "artifacts": {
+        "panorama": "results/phase4-composition/runs/synthetic_exposure/sift-ransac-no-expcomp-feather/panorama.jpg",
+        "run": "results/phase4-composition/runs/synthetic_exposure/sift-ransac-no-expcomp-feather/run.json"
+      }
+    },
+    {
+      "sequence": "synthetic_exposure",
+      "input_dir": "data/synthetic_exposure",
+      "experiment": "sift-ransac-expcomp-average",
+      "config": {
+        "detector_name": "sift",
+        "use_ransac": true,
+        "ratio_test": 0.75,
+        "max_features": 4000,
+        "projection": "planar",
+        "cylindrical_focal_length": null,
+        "exposure_compensation": true,
+        "blend_mode": "average"
+      },
+      "aggregate_metrics": {
+        "pair_count": 2,
+        "total_matches": 98,
+        "total_inliers": 69,
+        "mean_inlier_ratio": 0.6219512195121951,
+        "mean_reprojection_error": 0.05002595926634967
+      },
+      "duration_seconds": 0.021387958026025444,
+      "alignment": {
+        "reference_frame_index": 1,
+        "reference_image": "frame_02.png",
+        "global_transforms": [
+          [
+            [
+              1.0003222294268121,
+              0.00043513222502291753,
+              -90.04908859071186
+            ],
+            [
+              0.00018644015564931251,
+              1.0001015491036895,
+              -0.019537244312733484
+            ],
+            [
+              3.825476600042486e-06,
+              7.207739580129263e-08,
+              0.9996556300909064
+            ]
+          ],
+          [
+            [
+              1.0000000000000002,
+              -5.477425688141125e-20,
+              0.0
+            ],
+            [
+              -1.3928136024260862e-20,
+              1.0,
+              0.0
+            ],
+            [
+              -1.5859411099857024e-22,
+              0.0,
+              1.0
+            ]
+          ],
+          [
+            [
+              1.0022163769555728,
+              -0.027406196911898703,
+              90.52405708362836
+            ],
+            [
+              0.004258939253906796,
+              0.9800017376191729,
+              0.5024075964068389
+            ],
+            [
+              6.89215000383676e-05,
+              -0.00018176190419882306,
+              1.0
+            ]
+          ]
+        ]
+      },
+      "photometric": {
+        "exposure_gains": [
+          1.4329499367600504,
+          1.0,
+          0.8469863915218352
+        ]
+      },
+      "artifacts": {
+        "panorama": "results/phase4-composition/runs/synthetic_exposure/sift-ransac-expcomp-average/panorama.jpg",
+        "run": "results/phase4-composition/runs/synthetic_exposure/sift-ransac-expcomp-average/run.json"
+      }
+    },
+    {
+      "sequence": "synthetic_exposure",
+      "input_dir": "data/synthetic_exposure",
+      "experiment": "sift-ransac-expcomp-feather",
+      "config": {
+        "detector_name": "sift",
+        "use_ransac": true,
+        "ratio_test": 0.75,
+        "max_features": 4000,
+        "projection": "planar",
+        "cylindrical_focal_length": null,
+        "exposure_compensation": true,
+        "blend_mode": "feather"
+      },
+      "aggregate_metrics": {
+        "pair_count": 2,
+        "total_matches": 98,
+        "total_inliers": 69,
+        "mean_inlier_ratio": 0.6219512195121951,
+        "mean_reprojection_error": 0.05002595926634967
+      },
+      "duration_seconds": 0.02231995901092887,
+      "alignment": {
+        "reference_frame_index": 1,
+        "reference_image": "frame_02.png",
+        "global_transforms": [
+          [
+            [
+              1.0003222294268121,
+              0.00043513222502291753,
+              -90.04908859071186
+            ],
+            [
+              0.00018644015564931251,
+              1.0001015491036895,
+              -0.019537244312733484
+            ],
+            [
+              3.825476600042486e-06,
+              7.207739580129263e-08,
+              0.9996556300909064
+            ]
+          ],
+          [
+            [
+              1.0000000000000002,
+              -5.477425688141125e-20,
+              0.0
+            ],
+            [
+              -1.3928136024260862e-20,
+              1.0,
+              0.0
+            ],
+            [
+              -1.5859411099857024e-22,
+              0.0,
+              1.0
+            ]
+          ],
+          [
+            [
+              1.0022163769555728,
+              -0.027406196911898703,
+              90.52405708362836
+            ],
+            [
+              0.004258939253906796,
+              0.9800017376191729,
+              0.5024075964068389
+            ],
+            [
+              6.89215000383676e-05,
+              -0.00018176190419882306,
+              1.0
+            ]
+          ]
+        ]
+      },
+      "photometric": {
+        "exposure_gains": [
+          1.4329499367600504,
+          1.0,
+          0.8469863915218352
+        ]
+      },
+      "artifacts": {
+        "panorama": "results/phase4-composition/runs/synthetic_exposure/sift-ransac-expcomp-feather/panorama.jpg",
+        "run": "results/phase4-composition/runs/synthetic_exposure/sift-ransac-expcomp-feather/run.json"
+      }
+    }
+  ]
+}

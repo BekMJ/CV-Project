@@ -1,0 +1,106 @@
+{
+  "sequences": [
+    "synthetic_smoke"
+  ],
+  "experiments": [
+    "orb-ransac",
+    "orb-no-ransac",
+    "sift-ransac",
+    "sift-no-ransac"
+  ],
+  "run_count": 4,
+  "runs": [
+    {
+      "sequence": "synthetic_smoke",
+      "input_dir": "data/synthetic_smoke",
+      "experiment": "orb-ransac",
+      "config": {
+        "detector_name": "orb",
+        "use_ransac": true,
+        "ratio_test": 0.75,
+        "max_features": 4000
+      },
+      "aggregate_metrics": {
+        "pair_count": 2,
+        "total_matches": 40,
+        "total_inliers": 22,
+        "mean_inlier_ratio": 0.64,
+        "mean_reprojection_error": 0.5127139091491699
+      },
+      "duration_seconds": 0.07105683302506804,
+      "artifacts": {
+        "panorama": "results/phase2-batch/runs/synthetic_smoke/orb-ransac/panorama.jpg",
+        "run": "results/phase2-batch/runs/synthetic_smoke/orb-ransac/run.json"
+      }
+    },
+    {
+      "sequence": "synthetic_smoke",
+      "input_dir": "data/synthetic_smoke",
+      "experiment": "orb-no-ransac",
+      "config": {
+        "detector_name": "orb",
+        "use_ransac": false,
+        "ratio_test": 0.75,
+        "max_features": 4000
+      },
+      "aggregate_metrics": {
+        "pair_count": 2,
+        "total_matches": 40,
+        "total_inliers": 15,
+        "mean_inlier_ratio": 0.5,
+        "mean_reprojection_error": 12.958749771118164
+      },
+      "duration_seconds": 0.00921929202741012,
+      "artifacts": {
+        "panorama": "results/phase2-batch/runs/synthetic_smoke/orb-no-ransac/panorama.jpg",
+        "run": "results/phase2-batch/runs/synthetic_smoke/orb-no-ransac/run.json"
+      }
+    },
+    {
+      "sequence": "synthetic_smoke",
+      "input_dir": "data/synthetic_smoke",
+      "experiment": "sift-ransac",
+      "config": {
+        "detector_name": "sift",
+        "use_ransac": true,
+        "ratio_test": 0.75,
+        "max_features": 4000
+      },
+      "aggregate_metrics": {
+        "pair_count": 2,
+        "total_matches": 120,
+        "total_inliers": 89,
+        "mean_inlier_ratio": 0.7361111111111112,
+        "mean_reprojection_error": 0.030212281332751445
+      },
+      "duration_seconds": 0.02238229103386402,
+      "artifacts": {
+        "panorama": "results/phase2-batch/runs/synthetic_smoke/sift-ransac/panorama.jpg",
+        "run": "results/phase2-batch/runs/synthetic_smoke/sift-ransac/run.json"
+      }
+    },
+    {
+      "sequence": "synthetic_smoke",
+      "input_dir": "data/synthetic_smoke",
+      "experiment": "sift-no-ransac",
+      "config": {
+        "detector_name": "sift",
+        "use_ransac": false,
+        "ratio_test": 0.75,
+        "max_features": 4000
+      },
+      "aggregate_metrics": {
+        "pair_count": 2,
+        "total_matches": 120,
+        "total_inliers": 3,
+        "mean_inlier_ratio": 0.017857142857142856,
+        "mean_reprojection_error": 23.460843443870544
+      },
+      "duration_seconds": 0.03076162497745827,
+      "artifacts": {
+        "panorama": "results/phase2-batch/runs/synthetic_smoke/sift-no-ransac/panorama.jpg",
+        "run": "results/phase2-batch/runs/synthetic_smoke/sift-no-ransac/run.json"
+      }
+    }
+  ]
+}

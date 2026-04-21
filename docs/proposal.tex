@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  pdftitle={ECE-5973 Project Proposal},
+  pdfauthor={Bek Mijiddorj}
+}
+
+\title{ECE-5973 Computer Vision Project Proposal\\
+\large iPanorama: A Lightweight iPhone App for Robust Panorama Stitching}
+\author{Bek Mijiddorj \\ University of Oklahoma \\ \texttt{bek@ou.edu}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section*{1. Problem Statement and Motivation}
+Panorama stitching is a classic and practical computer vision task in which multiple overlapping views of a scene are combined into a single wide-field image. Basic image alignment and stitching were already explored in HW3, so the goal of this project is to go beyond that baseline and build a more complete end-to-end system. In particular, this project will develop a lightweight iPhone app prototype that can capture images, stitch them into a panorama, and export the result.
+
+The main technical challenge is that real-world mobile capture introduces camera shake, exposure changes, moving objects, weak textures, and projection distortion. Therefore, the project will extend the HW3-style stitching pipeline with more robust geometry and image-composition techniques, including cylindrical projection, exposure compensation, and improved seam selection/blending.
+
+\section*{2. Project Objectives}
+The project has four concrete objectives:
+\begin{enumerate}[leftmargin=*]
+  \item Build a lightweight iPhone app prototype that supports image capture, panorama stitching, and result export.
+  \item Implement an improved panorama stitching pipeline that goes beyond the HW3 baseline by adding cylindrical projection, exposure compensation, and better blending.
+  \item Compare algorithmic choices such as ORB vs. SIFT features and homography estimation with vs. without RANSAC.
+  \item Evaluate the proposed system against both a HW3-style baseline and the iPhone native panorama mode using quantitative and qualitative analysis.
+\end{enumerate}
+
+\section*{3. Proposed Method}
+The project will be developed in two stages. First, the stitching algorithm will be prototyped and evaluated locally on a Mac using Python and OpenCV. Second, a lightweight iPhone app prototype will be built to demonstrate the practical mobile workflow.
+
+Given an iPhone image sequence or short captured burst, the proposed pipeline will include:
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Image Capture and Selection:} acquire overlapping images through the app and select frames with sufficient overlap.
+  \item \textbf{Feature Detection and Matching:} extract ORB and SIFT features in separate experiments and perform nearest-neighbor matching with ratio-test filtering.
+  \item \textbf{Robust Motion Estimation:} estimate pairwise homographies with RANSAC to reject mismatches.
+  \item \textbf{Cylindrical Projection:} project images onto a cylindrical surface to reduce distortion common in wide panoramas.
+  \item \textbf{Global Alignment and Warping:} map images into a shared panorama coordinate frame.
+  \item \textbf{Exposure Compensation:} reduce visible brightness changes across image boundaries.
+  \item \textbf{Seam Handling and Blending:} compare a simple feathering baseline against improved seam selection and multi-band blending.
+  \item \textbf{Mobile Prototype Integration:} connect the stitching workflow to an iPhone app interface for capture, stitch, preview, and export.
+\end{enumerate}
+
+\textbf{Implementation stack:} Python, OpenCV, NumPy, and Matplotlib for algorithm development on Mac; Swift/SwiftUI for the lightweight iPhone app prototype.
+
+\section*{4. Data Plan}
+\textbf{Primary data (self-collected):}
+\begin{itemize}[leftmargin=*]
+  \item Image sequences captured with an iPhone in 3--5 scene categories, such as indoor hallways, outdoor building facades, low-light environments, low-texture regions, and scenes with moving people.
+  \item Each category will include 2--3 capture sessions, resulting in roughly 10--15 total panorama sequences.
+\end{itemize}
+
+\textbf{Comparison data:}
+\begin{itemize}[leftmargin=*]
+  \item The same scenes will be captured using the iPhone native panorama mode for direct visual comparison.
+\end{itemize}
+
+\textbf{Optional public data:}
+\begin{itemize}[leftmargin=*]
+  \item Selected benchmark image sequences for stress-testing alignment and stitching behavior.
+\end{itemize}
+
+\section*{5. Experiments and Evaluation}
+\subsection*{5.1 Baselines and Comparisons}
+\begin{itemize}[leftmargin=*]
+  \item HW3-style baseline: feature matching + homography + simple stitching.
+  \item ORB vs. SIFT under the same matching and warping pipeline.
+  \item With RANSAC vs. without RANSAC.
+  \item Without cylindrical projection vs. with cylindrical projection.
+  \item Feather blending vs. improved seam selection and multi-band blending.
+  \item Proposed system vs. iPhone native panorama output.
+\end{itemize}
+
+\subsection*{5.2 Metrics}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Inlier ratio} after homography estimation.
+  \item \textbf{Mean reprojection error} on inlier correspondences.
+  \item \textbf{Runtime} for stitching each panorama sequence.
+  \item \textbf{Visual seam quality} and ghosting artifacts through side-by-side comparison.
+  \item \textbf{Overall panorama quality} based on geometric consistency, exposure smoothness, and visual completeness.
+\end{itemize}
+
+\section*{6. Expected Outcomes}
+Expected outcomes include:
+\begin{itemize}[leftmargin=*]
+  \item A working iPhone app prototype for capture, stitch, preview, and export.
+  \item A panorama pipeline that improves over the HW3 baseline in robustness and output quality.
+  \item Quantitative and qualitative evidence showing the benefit of cylindrical projection, exposure compensation, and improved blending.
+  \item A discussion of remaining failure cases such as parallax, rolling shutter, dynamic scenes, and insufficient texture.
+\end{itemize}
+
+\section*{7. Timeline}
+\begin{center}
+\begin{tabular}{@{}p{0.2\linewidth}p{0.75\linewidth}@{}}
+\toprule
+\textbf{Week} & \textbf{Milestone} \\
+\midrule
+Week 1 & Revise proposal, collect references, and gather initial iPhone image sequences \\
+Week 2 & Implement HW3-style baseline and ORB/SIFT matching experiments \\
+Week 3 & Add RANSAC refinement and cylindrical projection \\
+Week 4 & Implement exposure compensation and improved seam/blending \\
+Week 5 & Build lightweight iPhone app prototype for capture and export workflow \\
+Week 6 & Compare against baseline and iPhone native panorama mode \\
+Week 7 & Final evaluation, report writing, and presentation preparation \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{8. Risks and Backup Plan}
+\textbf{Risk 1:} integrating a full on-device stitching pipeline into the iPhone app may be more time-consuming than expected. \\
+\textbf{Mitigation:} keep the app lightweight and prioritize capture, preview, export, and demonstration of the stitching workflow, while validating the full algorithm in Python/OpenCV on Mac.
+
+\textbf{Risk 2:} severe parallax, dynamic objects, or low-texture scenes may reduce stitching quality. \\
+\textbf{Mitigation:} constrain data capture, tune feature parameters, compare ORB and SIFT, and document failure cases explicitly.
+
+\textbf{Backup scope:} if complete mobile integration is limited, the minimum deliverable will still include a working iPhone capture/export prototype plus a robust enhanced stitching pipeline evaluated against HW3 and native panorama baselines.
+
+\section*{9. Deliverables}
+\begin{itemize}[leftmargin=*]
+  \item Source code for the panorama pipeline and the lightweight iPhone app prototype.
+  \item Self-collected iPhone image sequences and native panorama comparison outputs.
+  \item Final report with experiment tables, qualitative comparisons, and ablation study.
+  \item Demo showing capture, stitching, and export workflow.
+\end{itemize}
+
+\end{document}

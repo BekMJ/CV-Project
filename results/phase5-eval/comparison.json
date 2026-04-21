@@ -1,0 +1,115 @@
+{
+  "sequences": [
+    "synthetic_native_compare"
+  ],
+  "experiments": [
+    "sift-ransac-expcomp-feather"
+  ],
+  "run_count": 1,
+  "report_artifacts": {
+    "summary_csv": "results/phase5-eval/summary.csv",
+    "report_markdown": "results/phase5-eval/report.md"
+  },
+  "runs": [
+    {
+      "sequence": "synthetic_native_compare",
+      "input_dir": "data/synthetic_native_compare",
+      "experiment": "sift-ransac-expcomp-feather",
+      "config": {
+        "detector_name": "sift",
+        "use_ransac": true,
+        "ratio_test": 0.75,
+        "max_features": 4000,
+        "projection": "planar",
+        "cylindrical_focal_length": null,
+        "exposure_compensation": true,
+        "blend_mode": "feather"
+      },
+      "aggregate_metrics": {
+        "pair_count": 2,
+        "total_matches": 96,
+        "total_inliers": 66,
+        "mean_inlier_ratio": 0.6023827252419955,
+        "mean_reprojection_error": 0.04706407547928393
+      },
+      "duration_seconds": 0.029561458039097488,
+      "alignment": {
+        "reference_frame_index": 1,
+        "reference_image": "frame_02.png",
+        "global_transforms": [
+          [
+            [
+              1.000221874520727,
+              0.00035370694033660173,
+              -90.03562884748047
+            ],
+            [
+              0.00010249187266256996,
+              1.0003670523298556,
+              -0.02141263939083488
+            ],
+            [
+              2.368006459597108e-06,
+              9.017742136021631e-07,
+              0.9997868313680699
+            ]
+          ],
+          [
+            [
+              0.9999999999999999,
+              -6.538130942738814e-21,
+              1.4210854715202004e-14
+            ],
+            [
+              -1.3323083608105794e-20,
+              1.0,
+              3.469446951953614e-18
+            ],
+            [
+              -7.231368011303422e-23,
+              0.0,
+              1.0
+            ]
+          ],
+          [
+            [
+              0.9814481401051504,
+              -0.0434186592442143,
+              91.18300840427119
+            ],
+            [
+              -0.0007909816758069304,
+              0.9666762834115655,
+              0.9805706710051518
+            ],
+            [
+              -3.882115336395314e-06,
+              -0.0002745026817194474,
+              0.9999999999999999
+            ]
+          ]
+        ]
+      },
+      "photometric": {
+        "exposure_gains": [
+          1.2523898243853884,
+          1.0,
+          0.8559399540308247
+        ]
+      },
+      "reference_comparison": {
+        "status": "available",
+        "reference_path": "data/synthetic_native_compare/reference_panorama.png",
+        "artifact": "results/phase5-eval/runs/synthetic_native_compare/sift-ransac-expcomp-feather/reference_comparison.jpg",
+        "metrics": {
+          "mae_rgb": 15.017387566137566,
+          "mae_gray": 13.1925
+        }
+      },
+      "artifacts": {
+        "panorama": "results/phase5-eval/runs/synthetic_native_compare/sift-ransac-expcomp-feather/panorama.jpg",
+        "run": "results/phase5-eval/runs/synthetic_native_compare/sift-ransac-expcomp-feather/run.json"
+      }
+    }
+  ]
+}

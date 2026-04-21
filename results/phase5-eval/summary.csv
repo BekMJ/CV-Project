@@ -1,0 +1,2 @@
+sequence,experiment,detector,ransac,projection,exposure_compensation,blend_mode,pair_count,total_matches,total_inliers,mean_inlier_ratio,mean_reprojection_error,duration_seconds,reference_status,reference_mae_gray
+synthetic_native_compare,sift-ransac-expcomp-feather,sift,True,planar,True,feather,2,96,66,0.6023827252419955,0.04706407547928393,0.029561458039097488,available,13.1925

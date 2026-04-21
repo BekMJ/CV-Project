@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  pdftitle={ECE-5973 Progress Report},
+  pdfauthor={Bek Mijiddorj}
+}
+
+\title{ECE-5973 Computer Vision Project Progress Report\\
+\large iPanorama: A Lightweight iPhone App for Robust Panorama Stitching}
+\author{Bek Mijiddorj \\ University of Oklahoma \\ \texttt{bek@ou.edu}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section*{1. Summary of the Problem Statement}
+This project addresses panorama stitching for mobile image sequences. The goal is to build a system that can take multiple overlapping images, align them reliably, reduce visible artifacts, and produce a panorama that is better than a basic homework-style stitcher. The project also includes a lightweight iPhone prototype so the workflow is not only algorithmic, but also demonstrable in a mobile interface.
+
+The main objective is to improve robustness and output quality under realistic capture conditions such as exposure variation, imperfect overlap, and wide-field distortion. To achieve that objective, the project combines a Python/OpenCV research pipeline for experimentation with a SwiftUI iPhone prototype for capture/import, preview, and export.
+
+\section*{2. Description of Current Progress}
+Most of the planned implementation work is complete. The project now has both the research pipeline and the prototype application scaffolded and working.
+
+\textbf{Python/OpenCV pipeline completed so far:}
+\begin{itemize}[leftmargin=*]
+  \item Built a runnable baseline panorama stitcher with a command-line interface.
+  \item Added deterministic input handling, output folders, and saved debug artifacts for feature matching.
+  \item Implemented configurable feature extraction experiments for ORB and SIFT.
+  \item Added homography estimation with and without RANSAC for comparison.
+  \item Added cylindrical projection and shared-frame global alignment for multi-image panoramas.
+  \item Added exposure compensation and configurable blending modes to improve seam quality.
+  \item Built a batch evaluation workflow that produces structured outputs such as \texttt{comparison.json}, \texttt{summary.csv}, and \texttt{report.md}.
+  \item Added support for comparison against saved reference panoramas, including side-by-side comparison artifacts.
+\end{itemize}
+
+\textbf{iPhone prototype progress:}
+\begin{itemize}[leftmargin=*]
+  \item Created a real SwiftUI/Xcode app project in the repository.
+  \item Added ordered image import from the photo library.
+  \item Added camera capture support for device-based testing.
+  \item Added sequence management features so frames can be reordered or removed.
+  \item Added a lightweight in-app panorama preview composer.
+  \item Added export and share-sheet support for the generated panorama preview.
+  \item Verified that the app target builds successfully with \texttt{xcodebuild}.
+\end{itemize}
+
+\textbf{Current status:}
+\begin{itemize}[leftmargin=*]
+  \item The planned milestone implementation is complete.
+  \item The project now has a usable experimentation pipeline and a demoable mobile prototype.
+  \item The remaining work is focused less on infrastructure and more on final validation with real iPhone captures, comparison results, and report/presentation material.
+\end{itemize}
+
+\section*{3. Next Step}
+The next step is to validate the completed system on real iPhone data and convert the current implementation into final project evidence.
+
+\textbf{Planned next actions:}
+\begin{itemize}[leftmargin=*]
+  \item Collect real iPhone image sequences across multiple scene types, including scenes with low texture, exposure variation, and moving objects.
+  \item Capture the same scenes with the iPhone native panorama mode for direct comparison.
+  \item Run batch evaluations on the collected datasets using the completed Python pipeline.
+  \item Select representative qualitative examples and summarize quantitative metrics for the final report.
+  \item Prepare the final demo showing the research pipeline results together with the iPhone prototype workflow.
+\end{itemize}
+
+\textbf{Change of course:}
+\begin{itemize}[leftmargin=*]
+  \item The main scope adjustment is that the iPhone app currently uses a lightweight in-app preview composer rather than a full port of the research-grade Python stitching pipeline.
+  \item This is an intentional decision, not a failure of implementation. It keeps the mobile prototype practical while preserving the more advanced experimentation and evaluation code in Python/OpenCV.
+  \item The final phase will therefore emphasize real-data evaluation and clear presentation of results rather than deeper on-device algorithm integration.
+\end{itemize}
+
+\end{document}

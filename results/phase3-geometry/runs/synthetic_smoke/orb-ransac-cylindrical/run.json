@@ -1,0 +1,140 @@
+{
+  "config": {
+    "detector_name": "orb",
+    "use_ransac": true,
+    "ratio_test": 0.75,
+    "max_features": 4000,
+    "projection": "cylindrical",
+    "cylindrical_focal_length": 216.0
+  },
+  "input_images": [
+    "frame_01.png",
+    "frame_02.png",
+    "frame_03.png"
+  ],
+  "duration_seconds": 0.008712582988664508,
+  "canvas_size": {
+    "width": 234,
+    "height": 152
+  },
+  "aggregate_metrics": {
+    "pair_count": 2,
+    "total_matches": 28,
+    "total_inliers": 21,
+    "mean_inlier_ratio": 0.5347826086956522,
+    "mean_reprojection_error": 0.33633872866630554
+  },
+  "alignment": {
+    "reference_frame_index": 1,
+    "reference_image": "frame_02.png",
+    "global_transforms": [
+      [
+        [
+          0.7829827659399905,
+          0.02106355249258838,
+          -63.8089526803836
+        ],
+        [
+          -0.13689540802781394,
+          0.9840290021585988,
+          15.980237631911587
+        ],
+        [
+          -0.0022022053517238645,
+          0.0009375835744688433,
+          1.1843365876361067
+        ]
+      ],
+      [
+        [
+          1.0,
+          2.5313323589228044e-18,
+          -2.121051330310508e-17
+        ],
+        [
+          9.267907135644597e-18,
+          1.0,
+          2.194063607287371e-18
+        ],
+        [
+          -2.981555974335137e-19,
+          1.0842021724855044e-19,
+          0.9999999999999999
+        ]
+      ],
+      [
+        [
+          0.21297106529682416,
+          -1.1755608614295183,
+          59.229305215851426
+        ],
+        [
+          0.2000607312984608,
+          -1.0782457608198064,
+          54.17987993565685
+        ],
+        [
+          0.0038867474007164334,
+          -0.02000873516825375,
+          1.0
+        ]
+      ]
+    ]
+  },
+  "pairs": [
+    {
+      "pair_index": 1,
+      "image_a": "frame_01.png",
+      "image_b": "frame_02.png",
+      "match_count": 23,
+      "inlier_count": 20,
+      "inlier_ratio": 0.8695652173913043,
+      "reprojection_error": 0.6726774573326111,
+      "homography": [
+        [
+          1.487582597450492,
+          -0.10961573448033665,
+          81.6260968911112
+        ],
+        [
+          0.16413865447659104,
+          1.017370234882759,
+          -4.884002180568296
+        ],
+        [
+          0.002636132906351925,
+          -0.0010092282810168275,
+          0.9999999999999999
+        ]
+      ],
+      "debug_image": "results/phase3-geometry/runs/synthetic_smoke/orb-ransac-cylindrical/debug/pair-01-matches.jpg"
+    },
+    {
+      "pair_index": 2,
+      "image_a": "frame_02.png",
+      "image_b": "frame_03.png",
+      "match_count": 5,
+      "inlier_count": 1,
+      "inlier_ratio": 0.2,
+      "reprojection_error": 0.0,
+      "homography": [
+        [
+          0.21297106529682408,
+          -1.1755608614295183,
+          59.229305215851404
+        ],
+        [
+          0.20006073129846078,
+          -1.0782457608198062,
+          54.17987993565683
+        ],
+        [
+          0.003886747400716434,
+          -0.02000873516825375,
+          1.0
+        ]
+      ],
+      "debug_image": "results/phase3-geometry/runs/synthetic_smoke/orb-ransac-cylindrical/debug/pair-02-matches.jpg"
+    }
+  ]
+}

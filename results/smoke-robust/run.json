@@ -1,0 +1,154 @@
+{
+  "config": {
+    "detector_name": "orb",
+    "use_ransac": true,
+    "ratio_test": 0.75,
+    "max_features": 4000,
+    "projection": "planar",
+    "cylindrical_focal_length": null,
+    "exposure_compensation": false,
+    "blend_mode": "average"
+  },
+  "input_images": [
+    "frame_01.png",
+    "frame_02.png",
+    "frame_03.png"
+  ],
+  "duration_seconds": 0.07963816600386053,
+  "canvas_size": {
+    "width": 270,
+    "height": 140
+  },
+  "aggregate_metrics": {
+    "pair_count": 2,
+    "total_matches": 40,
+    "total_inliers": 20,
+    "mean_inlier_ratio": 0.6,
+    "mean_reprojection_error": 0.031155142933130264,
+    "pair_failure_count": 1
+  },
+  "alignment": {
+    "reference_frame_index": 1,
+    "reference_image": "frame_02.png",
+    "global_transforms": [
+      [
+        [
+          0.9999999999999969,
+          3.604998567582761e-15,
+          -89.99999999999977
+        ],
+        [
+          -2.205132628221e-15,
+          1.0000000000000033,
+          1.7184803744459016e-13
+        ],
+        [
+          -6.255466089923577e-17,
+          6.581036324265609e-17,
+          1.0000000000000058
+        ]
+      ],
+      [
+        [
+          0.9999999999999999,
+          2.713320593438987e-31,
+          -2.842170943040401e-14
+        ],
+        [
+          -4.933806292833675e-32,
+          1.0000000000000002,
+          5.048709793414476e-29
+        ],
+        [
+          8.946109595893574e-34,
+          2.465190328815662e-32,
+          1.0000000000000002
+        ]
+      ],
+      [
+        [
+          0.9999999999999999,
+          2.713320593438987e-31,
+          -2.842170943040401e-14
+        ],
+        [
+          -4.933806292833675e-32,
+          1.0000000000000002,
+          5.048709793414476e-29
+        ],
+        [
+          8.946109595893574e-34,
+          2.465190328815662e-32,
+          1.0000000000000002
+        ]
+      ]
+    ]
+  },
+  "photometric": {
+    "exposure_gains": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "pairs": [
+    {
+      "pair_index": 1,
+      "image_a": "frame_01.png",
+      "image_b": "frame_02.png",
+      "match_count": 15,
+      "inlier_count": 15,
+      "inlier_ratio": 1.0,
+      "reprojection_error": 0.0,
+      "homography": [
+        [
+          1.0000000000000087,
+          -9.52793125942181e-15,
+          90.00000000000003
+        ],
+        [
+          2.2051326282210006e-15,
+          0.9999999999999968,
+          2.6613899095299848e-14
+        ],
+        [
+          6.255466089923581e-17,
+          -6.581036324265608e-17,
+          1.0
+        ]
+      ],
+      "debug_image": "results/smoke-robust/debug/pair-01-matches.jpg",
+      "status": "ok",
+      "status_reason": ""
+    },
+    {
+      "pair_index": 2,
+      "image_a": "frame_02.png",
+      "image_b": "frame_03.png",
+      "match_count": 25,
+      "inlier_count": 5,
+      "inlier_ratio": 0.2,
+      "reprojection_error": 0.06231028586626053,
+      "homography": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "debug_image": "results/smoke-robust/debug/pair-02-matches.jpg",
+      "status": "rejected",
+      "status_reason": "non_convex_quad"
+    }
+  ]
+}

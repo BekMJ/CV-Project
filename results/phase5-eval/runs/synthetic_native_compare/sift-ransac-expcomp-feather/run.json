@@ -1,0 +1,149 @@
+{
+  "config": {
+    "detector_name": "sift",
+    "use_ransac": true,
+    "ratio_test": 0.75,
+    "max_features": 4000,
+    "projection": "planar",
+    "cylindrical_focal_length": null,
+    "exposure_compensation": true,
+    "blend_mode": "feather"
+  },
+  "input_images": [
+    "frame_01.png",
+    "frame_02.png",
+    "frame_03.png"
+  ],
+  "duration_seconds": 0.029561458039097488,
+  "canvas_size": {
+    "width": 364,
+    "height": 143
+  },
+  "aggregate_metrics": {
+    "pair_count": 2,
+    "total_matches": 96,
+    "total_inliers": 66,
+    "mean_inlier_ratio": 0.6023827252419955,
+    "mean_reprojection_error": 0.04706407547928393
+  },
+  "alignment": {
+    "reference_frame_index": 1,
+    "reference_image": "frame_02.png",
+    "global_transforms": [
+      [
+        [
+          1.000221874520727,
+          0.00035370694033660173,
+          -90.03562884748047
+        ],
+        [
+          0.00010249187266256996,
+          1.0003670523298556,
+          -0.02141263939083488
+        ],
+        [
+          2.368006459597108e-06,
+          9.017742136021631e-07,
+          0.9997868313680699
+        ]
+      ],
+      [
+        [
+          0.9999999999999999,
+          -6.538130942738814e-21,
+          1.4210854715202004e-14
+        ],
+        [
+          -1.3323083608105794e-20,
+          1.0,
+          3.469446951953614e-18
+        ],
+        [
+          -7.231368011303422e-23,
+          0.0,
+          1.0
+        ]
+      ],
+      [
+        [
+          0.9814481401051504,
+          -0.0434186592442143,
+          91.18300840427119
+        ],
+        [
+          -0.0007909816758069304,
+          0.9666762834115655,
+          0.9805706710051518
+        ],
+        [
+          -3.882115336395314e-06,
+          -0.0002745026817194474,
+          0.9999999999999999
+        ]
+      ]
+    ]
+  },
+  "photometric": {
+    "exposure_gains": [
+      1.2523898243853884,
+      1.0,
+      0.8559399540308247
+    ]
+  },
+  "pairs": [
+    {
+      "pair_index": 1,
+      "image_a": "frame_01.png",
+      "image_b": "frame_02.png",
+      "match_count": 79,
+      "inlier_count": 58,
+      "inlier_ratio": 0.7341772151898734,
+      "reprojection_error": 0.005228493828326464,
+      "homography": [
+        [
+          0.9995651088639117,
+          -0.00043456740146402616,
+          90.01565235879313
+        ],
+        [
+          -0.00010246038357774932,
+          0.999633107594126,
+          0.012182295071850181
+        ],
+        [
+          -2.3673888914970504e-06,
+          -9.006062820866424e-07,
+          1.0
+        ]
+      ],
+      "debug_image": "results/phase5-eval/runs/synthetic_native_compare/sift-ransac-expcomp-feather/debug/pair-01-matches.jpg"
+    },
+    {
+      "pair_index": 2,
+      "image_a": "frame_02.png",
+      "image_b": "frame_03.png",
+      "match_count": 17,
+      "inlier_count": 8,
+      "inlier_ratio": 0.47058823529411764,
+      "reprojection_error": 0.0888996571302414,
+      "homography": [
+        [
+          0.9814481401051502,
+          -0.04341865924421429,
+          91.18300840427116
+        ],
+        [
+          -0.0007909816758069304,
+          0.9666762834115654,
+          0.9805706710051517
+        ],
+        [
+          -3.882115336395315e-06,
+          -0.0002745026817194474,
+          1.0
+        ]
+      ],
+      "debug_image": "results/phase5-eval/runs/synthetic_native_compare/sift-ransac-expcomp-feather/debug/pair-02-matches.jpg"
+    }
+  ]
+}

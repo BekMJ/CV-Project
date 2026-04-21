@@ -1,0 +1,383 @@
+\documentclass[aspectratio=169]{beamer}
+
+% ----------------------------------------------------------------------
+% Theme: metropolis (modern, minimal, widely supported).
+% Compile with XeLaTeX or LuaLaTeX on Overleaf for the Fira Sans fonts
+% (Menu -> Settings -> Compiler). pdfLaTeX also works but without the
+% custom font.
+% ----------------------------------------------------------------------
+\usetheme[progressbar=frametitle, numbering=fraction, block=fill]{metropolis}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{pgfpages}
+
+% Accent color. Default is metropolis's muted teal; swap to OU crimson
+% by uncommenting the second line.
+\definecolor{accent}{HTML}{23373B}
+% \definecolor{accent}{HTML}{841617}  % University of Oklahoma crimson
+\setbeamercolor{alerted text}{fg=accent}
+\setbeamercolor{progress bar}{fg=accent}
+\setbeamercolor{title separator}{fg=accent}
+\setbeamercolor{frametitle}{bg=accent}
+
+\graphicspath{{figures/}}
+
+% ----------------------------------------------------------------------
+% Speaker-notes rendering. Uncomment ONE of these to choose the output:
+% ----------------------------------------------------------------------
+\setbeameroption{hide notes}                          % just slides (default)
+% \setbeameroption{show only notes}                   % notes-only handout
+% \setbeameroption{show notes on second screen=right} % slides + notes side-by-side (presenter view)
+
+\title[APAP Image Stitching]{As-Projective-As-Possible Image Stitching\\with Moving DLT}
+\subtitle{Zaragoza, Chin, Brown, Suter --- CVPR 2013}
+\author{Bek Mijiddorj}
+\institute{ECE-5973 Computer Vision \\ University of Oklahoma}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+  \note{%
+    Quick intro: my name, this is a paper presentation for the course project requirement. The paper is As-Projective-As-Possible Image Stitching, Zaragoza et al., CVPR 2013. I picked it because it's directly relevant to my panorama-stitching project --- it tackles exactly the failure mode I'm going to hit on real iPhone captures. About 15 minutes total. I'll end with how it connects back to my project.
+  }
+\end{frame}
+
+%----------------------------------------------------------------------
+% 2. Motivation
+%----------------------------------------------------------------------
+\begin{frame}{Motivation: when stitching goes wrong}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      A classical stitcher assumes one global homography $\mathbf{H}$ between each pair.\\[0.5em]
+      That assumption breaks when:
+      \begin{itemize}
+        \item the camera translates (not pure rotation)
+        \item the scene has depth (not a single plane)
+      \end{itemize}
+      \vspace{0.5em}
+      Result: \alert{ghosting, double edges, broken lines} across the seam.
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{fig_ghosting.png}\\
+      {\scriptsize Synthetic pair stitched with a deliberately wrong $\mathbf{H}$.}
+    \end{column}
+  \end{columns}
+  \note{%
+    Point at the figure first --- let the audience see the double edges before I say the word ``ghosting.'' The story is: classical stitchers fit one $\mathbf{H}$ per image pair and warp everything with it. That is mathematically exact only under very specific conditions, and phone captures violate all of them. Ghosting is the symptom; the cause is that a single projective transform doesn't have enough degrees of freedom to reconcile a 3D scene.
+  }
+\end{frame}
+
+%----------------------------------------------------------------------
+% 3. Problem setup
+%----------------------------------------------------------------------
+\begin{frame}{When does a single homography actually work?}
+  A single $3{\times}3$ homography $\mathbf{H}$ relates two views exactly when:
+  \begin{enumerate}
+    \item The camera rotates around its optical center (no translation), \textbf{or}
+    \item The scene is a single plane.
+  \end{enumerate}
+  \vspace{1em}
+  Hand-held phone captures violate both:
+  \begin{itemize}
+    \item The user's wrist swings the camera in an arc $\Rightarrow$ translation
+    \item Indoor/outdoor scenes have depth $\Rightarrow$ parallax
+  \end{itemize}
+  \vspace{1em}
+  \alert{We need a warp that adapts locally while still looking like a projection.}
+  \note{%
+    These two conditions come straight from multi-view geometry (Hartley \& Zisserman). Worth pausing on because every panorama method, classical or modern, either accepts the assumption or tries to relax it. The red takeaway line is the question APAP answers: stay projective, but not \emph{one} projective.
+  }
+\end{frame}
+
+%----------------------------------------------------------------------
+% 4. Classical DLT
+%----------------------------------------------------------------------
+\begin{frame}{Recap: solving for $\mathbf{H}$ with DLT}
+  Given corresponding points $\mathbf{x}_i \leftrightarrow \mathbf{x}'_i$ in homogeneous coords, each match contributes two rows to a design matrix:
+  \[
+    \mathbf{A}\,\mathbf{h} = \mathbf{0}, \qquad \mathbf{h} = \text{vec}(\mathbf{H}) \in \mathbb{R}^{9}
+  \]
+  \vspace{-0.5em}
+  \begin{itemize}
+    \item Stack $n \geq 4$ correspondences $\Rightarrow$ $\mathbf{A} \in \mathbb{R}^{2n \times 9}$
+    \item Solve via SVD: $\mathbf{h}^{*}$ is the right-singular vector of the smallest singular value
+    \item One $\mathbf{H}$ per image pair, applied globally
+  \end{itemize}
+  \vspace{0.5em}
+  \textbf{Key limitation:} every pixel shares the same 8 DoF $\Rightarrow$ a rigid compromise across the whole image.
+  \note{%
+    This is review --- we covered DLT in class when we did homography. Don't linger. The one thing I want to plant before the next slides is the last line: \emph{every pixel shares the same 8 DoF}. That constraint is exactly what APAP relaxes. If someone asks about normalization, Hartley's isotropic normalization is assumed; APAP uses it too.
+  }
+\end{frame}
+
+%----------------------------------------------------------------------
+% 5. Related work
+%----------------------------------------------------------------------
+\begin{frame}{Prior approaches to parallax}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Method & Idea & Limitation \\
+    \midrule
+    AutoStitch (Brown \& Lowe '07) & One global $\mathbf{H}$ + BA & Ghosts on parallax \\
+    Dual-Homography (Gao '11) & Two planes, blend & Needs 2-plane scenes \\
+    Smoothly Varying Affine (Lin '11) & Local affine warps & Drops projectivity \\
+    Content-Preserving Warps (Liu '09) & Mesh + similarity prior & Built for video \\
+    \midrule
+    \textbf{APAP (this paper)} & Per-location $\mathbf{H}$, smooth & Still needs matches \\
+    \bottomrule
+  \end{tabular}
+  \vspace{1em}
+  \begin{center}
+    APAP's positioning: \emph{keep a full projective warp everywhere, just don't force it to be the same projective warp.}
+  \end{center}
+  \note{%
+    Don't read the whole table. The story is: before APAP, work either (a) stuck with a single $\mathbf{H}$ and fixed it with better seams, (b) allowed two planes (Gao), or (c) abandoned projectivity for something weaker like affine or mesh-based warps. APAP's bet is that you can keep the full projective model \emph{and} let it vary smoothly --- that's the gap it fills. The italicized line is my one-sentence summary, repeat it verbatim.
+  }
+\end{frame}
+
+\section{The Method}
+
+%----------------------------------------------------------------------
+% 6. Key insight
+%----------------------------------------------------------------------
+\begin{frame}{Key insight: one $\mathbf{H}$ per location}
+  \textbf{As-Projective-As-Possible (APAP):}
+  \begin{itemize}
+    \item At every location $\mathbf{x}^{*}$ in the source image, use a \emph{different} homography $\mathbf{H}(\mathbf{x}^{*})$.
+    \item Each local $\mathbf{H}(\mathbf{x}^{*})$ is still a full projective transform.
+    \item Local homographies vary \emph{smoothly} across the image.
+  \end{itemize}
+  \vspace{1em}
+  Why this works:
+  \begin{itemize}
+    \item Near a correspondence $\mathbf{x}_i$, the warp agrees with the local geometry there.
+    \item Far from correspondences, the warp degrades gracefully to a global fit.
+    \item No artificial "plane count" assumption.
+  \end{itemize}
+  \vspace{0.5em}
+  Name nods to \emph{As-Similar-As-Possible} (ASAP) mesh deformation (Igarashi '05).
+  \note{%
+    This is the conceptual slide --- if the audience remembers one thing, this is it. Emphasize that the warp is still \emph{projective everywhere} --- it's not affine, not a mesh, not free-form. The cleverness is letting the specific projectivity depend on where you are in the image. The ASAP analogy is worth mentioning because it tells the listener: this is in the same spirit as ``stay rigid locally, let the answer be different globally,'' which they may have seen in graphics.
+  }
+\end{frame}
+
+%----------------------------------------------------------------------
+% 7. Moving DLT math
+%----------------------------------------------------------------------
+\begin{frame}{Moving DLT}
+  \begin{columns}[T]
+    \begin{column}{0.58\textwidth}
+      At query location $\mathbf{x}^{*}$, solve a \textbf{weighted} DLT:
+      \[
+        \mathbf{h}(\mathbf{x}^{*}) \;=\; \arg\min_{\|\mathbf{h}\|=1} \; \| \mathbf{W}_{\mathbf{x}^{*}} \, \mathbf{A} \, \mathbf{h} \|^{2}
+      \]
+      with per-correspondence weights
+      \[
+        w_{i}(\mathbf{x}^{*}) \;=\; \max\!\left(\exp\!\left(-\frac{\| \mathbf{x}^{*} - \mathbf{x}_{i} \|^{2}}{\sigma^{2}}\right),\; \gamma\right)
+      \]
+      \vspace{-0.5em}
+      \begin{itemize}
+        \item $\sigma$: locality (smaller $\Rightarrow$ more local)
+        \item $\gamma$: \alert{floor} --- avoids singular systems far from matches
+        \item Solve: SVD of $\mathbf{W}_{\mathbf{x}^{*}} \mathbf{A}$, last right-singular vector
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{fig_moving_dlt_weights.png}\\
+      {\scriptsize Weight field around $\mathbf{x}^{*}$ with correspondences (dots).}
+    \end{column}
+  \end{columns}
+  \note{%
+    This is the math slide --- the one I'm most likely to run long on, so be disciplined. The formula is the same DLT from slide 4, with each correspondence's two rows re-weighted by how close that correspondence is to the query point $\mathbf{x}^{*}$. Nearby matches dominate; far matches fade. The $\gamma$ floor is the key engineering detail: without it, a query point in a match-free region would get an ill-conditioned system. With it, that point smoothly falls back to a global consensus. If asked ``what does `moving' mean?'' --- it's a moving least squares idea: the weights depend on \emph{where you're evaluating}, so the solution moves with $\mathbf{x}^{*}$.
+  }
+\end{frame}
+
+%----------------------------------------------------------------------
+% 8. Algorithm / grid
+%----------------------------------------------------------------------
+\begin{frame}{Algorithm: grid-based warp}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \textbf{Avoid per-pixel solves:}
+      \begin{enumerate}
+        \item Partition source image into a grid of cells (paper uses $\sim 100{\times}100$)
+        \item For each cell center $\mathbf{x}^{*}_{c}$, solve Moving DLT $\Rightarrow$ $\mathbf{H}_c$
+        \item Warp pixels in cell $c$ using $\mathbf{H}_c$
+        \item Bilinear-blend across cell boundaries for smoothness
+      \end{enumerate}
+      \vspace{0.5em}
+      Cost: one small SVD per cell, trivially parallel.
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{fig_cell_grid.png}\\
+      {\scriptsize Per-cell $\mathbf{H}$ directions vary smoothly across the image.}
+    \end{column}
+  \end{columns}
+  \note{%
+    Transition from theory to practice: the math says ``one $\mathbf{H}$ per location,'' but per-pixel SVD is wasteful. The trick is to sample the spatial variation on a grid --- $100{\times}100$ is cheap and visually indistinguishable from per-pixel, because the underlying spatial variation is smooth. Each cell gets its own SVD on a weighted $\mathbf{A}$; all cells are independent, so this parallelizes perfectly. Warping is standard from there.
+  }
+\end{frame}
+
+%----------------------------------------------------------------------
+% 9. Multi-image / bundle adjustment
+%----------------------------------------------------------------------
+\begin{frame}{Multi-image: bundle adjustment on top}
+  For panoramas of $>2$ images, APAP still needs a globally consistent alignment.
+  \vspace{0.5em}
+  \begin{itemize}
+    \item Initialize with per-pair Moving DLT warps
+    \item Stack all inlier correspondences across the sequence
+    \item Jointly refine warp parameters by minimizing total reprojection residual:
+      \[
+        \min \; \sum_{(i,j)} \sum_{k} \| \mathbf{H}_{ij}(\mathbf{x}_{k}) \, \mathbf{x}_{k} \;-\; \mathbf{x}'_{k} \|^{2}
+      \]
+    \item Yields a globally consistent set of spatially-varying warps.
+  \end{itemize}
+  \note{%
+    Quick slide. Same idea as bundle adjustment in AutoStitch: you don't want drift accumulating as you chain pairs. APAP feeds its per-pair Moving DLT warps as initialization into a global nonlinear optimization that minimizes total reprojection error. The twist is that the variables being optimized are now the cell-by-cell warp parameters instead of one $\mathbf{H}$ per image --- but the principle is identical.
+  }
+\end{frame}
+
+\section{Results}
+
+%----------------------------------------------------------------------
+% 10. Results qualitative
+%----------------------------------------------------------------------
+\begin{frame}{Results --- qualitative}
+  \begin{columns}[T]
+    \begin{column}{0.38\textwidth}
+      Why a single $\mathbf{H}$ fails on a two-depth scene:
+      \begin{itemize}
+        \item Any pure-translation $\mathbf{H}$ can align \emph{either} the far buildings \emph{or} the near tree --- not both
+        \item Paper reports APAP consistently lowest RMSE on \emph{railtracks}, \emph{temple}, \emph{garden} benchmarks vs.\ single-$\mathbf{H}$, SVA, DHW, AutoStitch, CPW, Photosynth
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.60\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{fig_parallax_demo.png}\\
+      {\scriptsize Synthetic two-depth scene. Single-$\mathbf{H}$ aligns the far plane; the near tree ghosts.}
+    \end{column}
+  \end{columns}
+  \note{%
+    Walk the audience through the side-by-side. ``Look at this pillar edge in the global-$\mathbf{H}$ column --- it doubles up. Now look at APAP in the same region --- single edge, sharp.'' The railtracks example is the cleanest for this: parallel rails should stay parallel, and under a single $\mathbf{H}$ they don't. Key phrase: ``the wins show up on foreground objects at depth,'' which is exactly where a single projectivity can't fit.
+  }
+\end{frame}
+
+%----------------------------------------------------------------------
+% 11. Results quantitative
+%----------------------------------------------------------------------
+\begin{frame}{Results --- quantitative}
+  \begin{itemize}
+    \item Reported metric: RMSE of symmetric transfer error on test correspondences
+    \item APAP consistently lowest across the paper's benchmark scenes
+    \item Especially large gap on high-parallax scenes; comparable to single-$\mathbf{H}$ on nearly-planar ones
+  \end{itemize}
+  \vspace{1em}
+  \textbf{Cost:}
+  \begin{itemize}
+    \item Pre-compute per-cell SVDs once per image pair
+    \item Grid of $\sim 100 \times 100$ cells $\Rightarrow$ $10^{4}$ small SVDs; seconds on a CPU
+    \item Warping step itself is the same cost as any bilinear resampler
+  \end{itemize}
+  \note{%
+    The headline is that APAP is roughly flat with a single $\mathbf{H}$ when the scene is nearly planar (as it should be --- with no parallax, there's nothing to win), and substantially better when parallax is present. That's a good scaling property: it doesn't hurt you in the easy case. On cost: per-cell SVD is small because $\mathbf{A}$ is $2n \times 9$, not huge. If pressed, approximate real numbers: a few seconds per pair on a laptop CPU. Replace with the exact table numbers before presenting.
+  }
+\end{frame}
+
+\section{Discussion \& My Project}
+
+%----------------------------------------------------------------------
+% 12. Limitations
+%----------------------------------------------------------------------
+\begin{frame}{Limitations}
+  \begin{itemize}
+    \item \textbf{Correspondence quality matters:} APAP can only be as good as the matches. Gross outliers still need RANSAC upstream.
+    \item \textbf{Extreme parallax still fails:} when the correct answer is not any projective warp (e.g., large foreground motion, depth discontinuities), APAP still ghosts.
+    \item \textbf{No occlusion reasoning:} the paper warps pixels, it doesn't decide which image should \emph{own} a region. That is left to downstream seam-finding / blending.
+    \item \textbf{Parameter sensitivity:} $\sigma$ and $\gamma$ must be tuned; too local $\Rightarrow$ noisy warp, too global $\Rightarrow$ back to a single $\mathbf{H}$.
+  \end{itemize}
+  \note{%
+    Don't skip this slide --- showing you understand the weaknesses is what distinguishes a good presentation from a sales pitch. The key conceptual limitation is bullet 2: APAP expands the function class from ``one $\mathbf{H}$'' to ``a smooth family of $\mathbf{H}$s,'' but moving objects and large depth discontinuities aren't \emph{any} smooth projective warp, so they still break. That's the motivation for the follow-up work on the next slide.
+  }
+\end{frame}
+
+%----------------------------------------------------------------------
+% 13. Follow-ups
+%----------------------------------------------------------------------
+\begin{frame}{Follow-up work}
+  APAP opened a line of "spatially-varying warp" stitching:
+  \begin{itemize}
+    \item \textbf{SPHP} --- Shape-Preserving Half-Projective Warps (Chang '14): blend projective near overlap with similarity far away, to avoid distortion at image edges.
+    \item \textbf{AANAP} --- Adaptive As-Natural-As-Possible (Lin '15): combines APAP with a global similarity for natural-looking non-overlap regions.
+    \item \textbf{GSP} --- Global Similarity Prior (Chen \& Chuang '16): per-image similarity prior on top of spatially-varying warps.
+    \item \textbf{Seam-driven stitching} (Zhang \& Liu '14, Lin '16): let the seam pick which image owns each pixel, then warp locally around the seam.
+  \end{itemize}
+  \note{%
+    One-line version: APAP was the seed. The '14--'16 follow-ups noticed that APAP warps beautifully in the overlap region but can \emph{over}-distort the non-overlap edges of the panorama because the warp keeps ``trying'' out there too. SPHP and AANAP fix that by blending back toward a rigid similarity in those regions. Seam-driven methods take a different angle: instead of warping harder, pick a smart seam so that only one image contributes to each pixel.
+  }
+\end{frame}
+
+%----------------------------------------------------------------------
+% 14. Relevance to iPanorama
+%----------------------------------------------------------------------
+\begin{frame}{Relevance to my project (iPanorama)}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      iPanorama currently uses a \emph{single homography per pair} + center-frame re-anchoring --- exactly APAP's baseline.
+      \vspace{0.5em}
+      \begin{itemize}
+        \item Synthetic sequences are nearly planar, so global $\mathbf{H}$ works; real iPhone captures won't.
+        \item APAP is a natural robustness upgrade: swap per-pair $\mathbf{H}$ with a grid of Moving-DLT $\mathbf{H}$s.
+        \item Fits v2 requirement ADV-01 (``handle stronger parallax'').
+      \end{itemize}
+      \vspace{0.4em}
+      Key lesson: \alert{don't force every pixel to share the same 8 DoF.}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{fig_single_vs_cellwise.png}\\
+      {\scriptsize Baseline vs.\ APAP-style cell-wise warps.}
+    \end{column}
+  \end{columns}
+  \note{%
+    This slide ties the presentation back to my project, which the assignment explicitly rewards. Be honest: my current stitcher is the AutoStitch-style baseline APAP compares against. On my synthetic benchmarks that baseline is fine because the scenes are almost planar. Real iPhone captures will break it exactly the way APAP predicts --- which gives me a principled upgrade path. If asked ``are you implementing APAP?'' --- say it's in scope as a v2 improvement and I'm evaluating it against my baseline after presenting.
+  }
+\end{frame}
+
+%----------------------------------------------------------------------
+% 15. Summary
+%----------------------------------------------------------------------
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item \textbf{Problem:} single homography causes parallax ghosting.
+    \item \textbf{Idea:} a smoothly-varying \emph{family} of homographies --- one per image location.
+    \item \textbf{Method:} Moving DLT = weighted DLT, Gaussian distance weights with a floor.
+    \item \textbf{Implementation:} grid of cells, one small SVD per cell.
+    \item \textbf{Result:} cleanly handles parallax without abandoning projectivity.
+  \end{itemize}
+  \vspace{1em}
+  \begin{center}
+    \textbf{Takeaway:} \emph{preserve projectivity everywhere, just don't force it to be the same projectivity.}
+  \end{center}
+  \vspace{1em}
+  \begin{center}
+    Thank you --- questions?
+  \end{center}
+  \note{%
+    Land the takeaway line cleanly --- it's the same framing I used on slide 5, intentionally repeated so the audience leaves with it. Likely questions: (a) How is this different from a mesh warp? --- answer: each cell is a full 8-DoF projectivity, not an affine/similarity triangle. (b) Is it real-time? --- a few seconds per pair on CPU, easily GPU-accelerated. (c) Why not just use deep learning? --- modern learned matchers (SuperGlue, LoFTR) improve the \emph{correspondences}, but you still need a warp model; APAP is orthogonal and could sit downstream of a learned matcher.
+  }
+\end{frame}
+
+\end{document}

@@ -1,0 +1,81 @@
+{
+  "config": {
+    "detector_name": "orb",
+    "use_ransac": false,
+    "ratio_test": 0.75,
+    "max_features": 4000
+  },
+  "input_images": [
+    "frame_01.png",
+    "frame_02.png",
+    "frame_03.png"
+  ],
+  "duration_seconds": 0.00921929202741012,
+  "canvas_size": {
+    "width": 270,
+    "height": 142
+  },
+  "aggregate_metrics": {
+    "pair_count": 2,
+    "total_matches": 40,
+    "total_inliers": 15,
+    "mean_inlier_ratio": 0.5,
+    "mean_reprojection_error": 12.958749771118164
+  },
+  "pairs": [
+    {
+      "pair_index": 1,
+      "image_a": "frame_01.png",
+      "image_b": "frame_02.png",
+      "match_count": 15,
+      "inlier_count": 15,
+      "inlier_ratio": 1.0,
+      "reprojection_error": 0.0,
+      "homography": [
+        [
+          1.000000810097219,
+          -8.666636450066654e-08,
+          89.99999220896055
+        ],
+        [
+          1.8740196902230065e-07,
+          1.000000164955259,
+          -7.906403310381963e-06
+        ],
+        [
+          4.5093111686687525e-09,
+          -6.013953477039336e-10,
+          1.0
+        ]
+      ],
+      "debug_image": "results/phase2-batch/runs/synthetic_smoke/orb-no-ransac/debug/pair-01-matches.jpg"
+    },
+    {
+      "pair_index": 2,
+      "image_a": "frame_02.png",
+      "image_b": "frame_03.png",
+      "match_count": 25,
+      "inlier_count": 0,
+      "inlier_ratio": 0.0,
+      "reprojection_error": 25.917499542236328,
+      "homography": [
+        [
+          2.4787362671746394,
+          -4.338537462795063,
+          70.46817691966065
+        ],
+        [
+          1.8899964678270909,
+          -3.069888090996272,
+          38.178949036351725
+        ],
+        [
+          0.04327931811389318,
+          -0.07220795690366587,
+          1.0
+        ]
+      ],
+      "debug_image": "results/phase2-batch/runs/synthetic_smoke/orb-no-ransac/debug/pair-02-matches.jpg"
+    }
+  ]
+}
