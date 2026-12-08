@@ -9,7 +9,7 @@ The project aims to build `iPanorama`, a lightweight panorama-stitching workflow
 - a Python/OpenCV research pipeline for local experiments on Mac
 - a lightweight iPhone prototype for capture/import, preview, and export
 
-The proposal lives in [docs/proposal.tex](/Users/npl-weng/Documents/CVProject/docs/proposal.tex), and the active GSD planning artifacts live under [`.planning/`](/Users/npl-weng/Documents/CVProject/.planning).
+The proposal lives in [docs/proposal.tex](docs/proposal.tex), and the active GSD planning artifacts live under [`.planning/`](.planning).
 
 ## Repo Layout
 
